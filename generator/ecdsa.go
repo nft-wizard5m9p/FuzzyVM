@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with the fuzzy-vm library. If not, see <http://www.gnu.org/licenses/>.
 
-// Package generator provides means to generate state tests for Ethereum.
 package generator
 
 import (
@@ -28,9 +27,9 @@ import (
 
 var ecdsaAddr = common.HexToAddress("0x1")
 
-type ECDSA struct{}
+type ecdsaCaller struct{}
 
-func (*ECDSA) call(p *program.Program, f *filler.Filler) error {
+func (*ecdsaCaller) call(p *program.Program, f *filler.Filler) error {
 	sk, err := ecdsa.GenerateKey(crypto.S256().Params(), f)
 	if err != nil {
 		return err
